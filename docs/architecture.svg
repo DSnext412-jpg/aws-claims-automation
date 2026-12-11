@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="760" viewBox="0 0 1240 760" role="img" aria-labelledby="title desc">
+  <title id="title">Claim document automation architecture on AWS</title>
+  <desc id="desc">Claim documents are uploaded to Amazon S3, processed by a Step Functions and Lambda workflow that calls Amazon Bedrock models, grounded with retrieved policy clauses, validated by content guardrails and routed to auto-approval or human review, with a feedback loop.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="10" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,4 L0,8 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowDark" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="10" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,4 L0,8 z" fill="#0f172a"/>
+    </marker>
+    <style>
+      .title { font: 700 25px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 13px "Segoe UI", Arial, sans-serif; fill: #5b6b80; }
+      .cloud-label { font: 600 12px "Segoe UI", Arial, sans-serif; fill: #5b6b80; letter-spacing: .06em; }
+      .box-title { font: 650 13.5px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .box-line { font: 400 10.5px "Segoe UI", Arial, sans-serif; fill: #5b6b80; }
+      .box-mono { font: 400 10px "Consolas", monospace; fill: #475569; }
+      .edge { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .edge-dash { stroke: #64748b; stroke-width: 1.4; fill: none; stroke-dasharray: 5 4; }
+      .edge-label { font: 500 10px "Segoe UI", Arial, sans-serif; fill: #64748b; }
+      .actor { font: 600 12px "Segoe UI", Arial, sans-serif; fill: #ffffff; }
+      .out-title { font: 650 13px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .small { font: 400 10.5px "Segoe UI", Arial, sans-serif; fill: #5b6b80; }
+      .legend { font: 400 10.5px "Segoe UI", Arial, sans-serif; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect width="1240" height="760" fill="#f8fafc"/>
+
+  <text class="title" x="24" y="42">Claim Document Automation on AWS</text>
+  <text class="subtitle" x="24" y="66">POC architecture · Amazon S3 document store · Amazon Bedrock foundation models · RAG over policy clauses · deterministic guardrails</text>
+
+  <rect x="140" y="96" width="760" height="604" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="8 5"/>
+  <text class="cloud-label" x="160" y="122">AWS CLOUD · us-east-1</text>
+
+  <rect x="18" y="185" width="108" height="72" rx="12" fill="#0f172a"/>
+  <text class="actor" x="72" y="216" text-anchor="middle">Claimant /</text>
+  <text class="actor" x="72" y="234" text-anchor="middle">broker</text>
+  <text class="small" x="72" y="276" text-anchor="middle">web / API</text>
+
+  <rect x="18" y="565" width="108" height="72" rx="12" fill="#0f172a"/>
+  <text class="actor" x="72" y="596" text-anchor="middle">Claims</text>
+  <text class="actor" x="72" y="614" text-anchor="middle">adjuster</text>
+
+  <rect x="164" y="150" width="196" height="112" rx="12" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.4"/>
+  <text class="box-title" x="180" y="176">Amazon S3</text>
+  <text class="box-mono" x="180" y="195">claim-documents-poc-dp</text>
+  <text class="box-line" x="180" y="216">claims/ · uploads/ · policies/</text>
+  <text class="box-line" x="180" y="232">results/ · versioned · SSE</text>
+  <text class="box-line" x="180" y="248">private access · S3 events</text>
+
+  <rect x="404" y="150" width="212" height="112" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+  <text class="box-title" x="420" y="176">Processing workflow</text>
+  <text class="box-line" x="420" y="196">Step Functions + Lambda</text>
+  <text class="box-line" x="420" y="216">classify → extract → retrieve</text>
+  <text class="box-line" x="420" y="232">→ coverage → summarise → decide</text>
+  <text class="box-mono" x="420" y="250">retry · idempotent · audit id</text>
+
+  <rect x="664" y="150" width="196" height="112" rx="12" fill="#e8f7ee" stroke="#16a34a" stroke-width="1.4"/>
+  <text class="box-title" x="680" y="176">Amazon Bedrock</text>
+  <text class="box-line" x="680" y="195">Document understanding</text>
+  <text class="box-mono" x="680" y="210">Claude 3.5 Sonnet v2</text>
+  <text class="box-line" x="680" y="227">Extract → Claude 3.5 Haiku</text>
+  <text class="box-line" x="680" y="243">Summary → Claude 3 Haiku</text>
+  <text class="box-mono" x="680" y="257">Converse API · Guardrails</text>
+
+  <rect x="164" y="300" width="196" height="112" rx="12" fill="#fdf4ff" stroke="#c026d3" stroke-width="1.3"/>
+  <text class="box-title" x="180" y="326">Policy corpus</text>
+  <text class="box-line" x="180" y="347">auto · property · travel</text>
+  <text class="box-line" x="180" y="363">claims SOP · clause metadata</text>
+  <text class="box-line" x="180" y="379">versioned markdown in S3</text>
+  <text class="box-mono" x="180" y="396">clause_id · heading · source</text>
+
+  <rect x="404" y="300" width="212" height="112" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
+  <text class="box-title" x="420" y="326">Policy RAG</text>
+  <text class="box-line" x="420" y="345">heading-aware chunking</text>
+  <text class="box-line" x="420" y="361">BM25 (offline) or Titan v2</text>
+  <text class="box-line" x="420" y="377">embeddings + cosine similarity</text>
+  <text class="box-line" x="420" y="392">product metadata filter</text>
+  <text class="box-mono" x="420" y="406">top-k clauses + citations</text>
+
+  <rect x="664" y="300" width="196" height="112" rx="12" fill="#e8efff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text class="box-title" x="680" y="326">Validation &amp; guardrails</text>
+  <text class="box-line" x="680" y="345">strict JSON parse · schema</text>
+  <text class="box-line" x="680" y="361">grounding &amp; citation checks</text>
+  <text class="box-line" x="680" y="377">PII detection + redaction</text>
+  <text class="box-line" x="680" y="393">score → auto-approve policy</text>
+  <text class="box-mono" x="680" y="407">0.85 threshold · human review</text>
+
+  <rect x="164" y="452" width="196" height="102" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.3"/>
+  <text class="box-title" x="180" y="478">Result store</text>
+  <text class="box-line" x="180" y="499">results/&lt;claim&gt;.json</text>
+  <text class="box-line" x="180" y="515">extraction · coverage · summary</text>
+  <text class="box-line" x="180" y="531">scores · model usage · cost</text>
+  <text class="box-mono" x="180" y="546">7-year retention policy</text>
+
+  <rect x="664" y="452" width="196" height="102" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="1.4"/>
+  <text class="box-title" x="680" y="478">Decision router</text>
+  <text class="box-line" x="680" y="499">auto_approve → adjuster queue</text>
+  <text class="box-line" x="680" y="515">human_review → referral queue</text>
+  <text class="box-line" x="680" y="531">failed → reprocess / fix document</text>
+  <text class="box-mono" x="680" y="546">reasons + review triggers</text>
+
+  <rect x="948" y="150" width="268" height="106" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text class="out-title" x="966" y="177">Claim summary</text>
+  <text class="small" x="966" y="198">adjuster-facing narrative with</text>
+  <text class="small" x="966" y="214">coverage position and clause ids</text>
+  <text class="small" x="966" y="234">generated from validated facts only</text>
+
+  <rect x="948" y="290" width="268" height="106" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text class="out-title" x="966" y="317">Decision &amp; audit trail</text>
+  <text class="small" x="966" y="338">prompt version · model id · hashes</text>
+  <text class="small" x="966" y="354">validation issues · tokens · cost</text>
+  <text class="small" x="966" y="374">reproducible, replayable record</text>
+
+  <rect x="948" y="440" width="268" height="114" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text class="out-title" x="966" y="467">Feedback loop</text>
+  <text class="small" x="966" y="488">adjuster rating + corrected summary</text>
+  <text class="small" x="966" y="504">stored as JSONL, reviewed weekly</text>
+  <text class="small" x="966" y="520">feeds the golden set and prompt</text>
+  <text class="small" x="966" y="536">regression suite before promotion</text>
+
+  <line class="edge" x1="126" y1="220" x2="158" y2="220" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="128" y="211">upload</text>
+
+  <line class="edge" x1="360" y1="208" x2="398" y2="208" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="362" y="200">event</text>
+
+  <line class="edge" x1="616" y1="206" x2="658" y2="206" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="620" y="198">prompt</text>
+
+  <path class="edge-dash" d="M658,238 L620,238" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="605" y="254">JSON</text>
+
+  <line class="edge" x1="762" y1="262" x2="762" y2="294" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="770" y="282">validate</text>
+
+  <line class="edge" x1="262" y1="262" x2="262" y2="294" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="270" y="282">policies/</text>
+
+  <line class="edge" x1="360" y1="356" x2="398" y2="356" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="362" y="347">index</text>
+
+  <path class="edge-dash" d="M510,300 L510,268" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="518" y="288">clauses</text>
+
+  <line class="edge" x1="762" y1="412" x2="762" y2="446" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="770" y="433">decide</text>
+
+  <path class="edge-dash" d="M672,412 L672,436 L332,436 L332,448" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="438" y="430">result JSON</text>
+
+  <line class="edge" x1="860" y1="220" x2="942" y2="203" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="868" y="190">summary</text>
+
+  <line class="edge" x1="860" y1="352" x2="942" y2="340" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="868" y="334">decision</text>
+
+  <line class="edge" x1="860" y1="500" x2="942" y2="496" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="866" y="486">review</text>
+
+  <path class="edge" d="M72,637 L72,672 L916,672 L916,520 L866,520" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="352" y="666">reviewer actions · overrides</text>
+
+  <rect x="164" y="582" width="696" height="44" rx="10" fill="#eef4fb" stroke="#d6e2f2" stroke-width="1.2"/>
+  <text class="small" x="184" y="600">Security &amp; operations: least-privilege IAM · SSE-KMS · VPC endpoints · CloudTrail data events</text>
+  <text class="small" x="184" y="616">CloudWatch metrics (latency, cost, review rate) · S3 lifecycle + Object Lock for audit</text>
+
+  <line class="edge" x1="950" y1="600" x2="992" y2="600"/>
+  <text class="legend" x="1000" y="604">request path</text>
+  <line class="edge-dash" x1="950" y1="622" x2="992" y2="622"/>
+  <text class="legend" x="1000" y="626">context / audit</text>
+</svg>

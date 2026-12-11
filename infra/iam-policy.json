@@ -1,0 +1,57 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ClaimBucketReadWrite",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::BUCKET_NAME/claims/*",
+        "arn:aws:s3:::BUCKET_NAME/uploads/*",
+        "arn:aws:s3:::BUCKET_NAME/policies/*",
+        "arn:aws:s3:::BUCKET_NAME/results/*"
+      ]
+    },
+    {
+      "Sid": "ClaimBucketList",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket",
+        "s3:GetBucketLocation"
+      ],
+      "Resource": "arn:aws:s3:::BUCKET_NAME"
+    },
+    {
+      "Sid": "BedrockModels",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:REGION::foundation-model/anthropic.claude-3-5-sonnet-20241022-v2:0",
+        "arn:aws:bedrock:REGION::foundation-model/anthropic.claude-3-5-haiku-20241022-v1:0",
+        "arn:aws:bedrock:REGION::foundation-model/anthropic.claude-3-haiku-20240307-v1:0",
+        "arn:aws:bedrock:REGION::foundation-model/amazon.nova-pro-v1:0",
+        "arn:aws:bedrock:REGION::foundation-model/amazon.nova-lite-v1:0",
+        "arn:aws:bedrock:REGION::foundation-model/amazon.titan-embed-text-v2:0",
+        "arn:aws:bedrock:*:ACCOUNT_ID:inference-profile/us.anthropic.claude-3-5-sonnet-20241022-v2:0",
+        "arn:aws:bedrock:*:ACCOUNT_ID:inference-profile/us.anthropic.claude-3-5-haiku-20241022-v1:0"
+      ]
+    },
+    {
+      "Sid": "AppLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "arn:aws:logs:REGION:ACCOUNT_ID:log-group:/aws/claims/*"
+    }
+  ]
+}

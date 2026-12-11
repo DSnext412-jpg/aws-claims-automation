@@ -1,0 +1,226 @@
+{
+  "audit_id": "clm-59774caee518",
+  "created_at": "2026-12-11T12:46:18+00:00",
+  "mode": "local",
+  "models_simulated": true,
+  "document": {
+    "key": "claims/CLM-2026-0003_travel_medical.txt",
+    "chars": 869,
+    "truncated": false,
+    "content_type": "text/plain"
+  },
+  "pii": {
+    "document_redactions": {
+      "SSN": 1,
+      "EMAIL": 1,
+      "PHONE": 1
+    },
+    "summary_redactions": {}
+  },
+  "classification": {
+    "doc_type": "travel_medical",
+    "confidence": 0.95,
+    "rationale": "Matched the policy type and incident narrative.",
+    "parse_ok": true
+  },
+  "extraction": {
+    "data": {
+      "claim_reference": "CLM-2026-0003",
+      "claimant_name": "Aisha Rahman",
+      "policy_number": "POL-TR-55210",
+      "policy_type": "Travel Medical",
+      "incident_date": "2026-03-12",
+      "claim_amount": {
+        "value": 2150.75,
+        "currency": "EUR"
+      },
+      "incident_description": "The claimant was admitted to Hospital da Luz in Lisbon with acute appendicitis and underwent an emergency appendectomy on 12 March 2026. The hospital settled the surgical fees directly and the claimant paid the remaining consultation and medication costs out of pocket.",
+      "documents_provided": [
+        "Hospital discharge summary",
+        "Itemised invoice from Hospital da Luz",
+        "Proof of payment for medication"
+      ],
+      "confidence": 0.94
+    },
+    "validation": {
+      "target": "extraction",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "details": {
+        "confidence": 0.94,
+        "fields_present": 9,
+        "fields_expected": 9,
+        "json_parse_ok": true,
+        "fenced": false
+      }
+    }
+  },
+  "policy_context": {
+    "query": "travel medical Travel Medical The claimant was admitted to Hospital da Luz in Lisbon with acute appendicitis and underwent an emergency appendectomy on 12 March 2026. The hospital settled the surgical fees directly and the claimant paid the remaining consultation and medication costs out of pocket. coverage benefit limit deductible",
+    "retrieval": "bm25",
+    "sources_filter": [
+      "travel_medical_policy.md"
+    ],
+    "citations": [
+      {
+        "chunk_id": "travel_medical_policy#trv-2-1-emergency-medical-expenses",
+        "clause_id": "TRV-2.1",
+        "title": "Emergency medical expenses",
+        "source": "policies/travel_medical_policy.md",
+        "heading": "TRV-2.1 Emergency medical expenses",
+        "score": 13.118,
+        "preview": "Emergency medical treatment, including hospital admission, surgery and\nprescribed medication, is covered up to USD 100,000 per insured per trip.\nTreatment must be medically necessary and commence duri..."
+      },
+      {
+        "chunk_id": "travel_medical_policy#trv-2-6-deductible",
+        "clause_id": "TRV-2.6",
+        "title": "Deductible",
+        "source": "policies/travel_medical_policy.md",
+        "heading": "TRV-2.6 Deductible",
+        "score": 6.505,
+        "preview": "A USD 250 deductible applies per insured per trip. The deductible is waived for\nhospital admissions arranged through the assistance provider...."
+      },
+      {
+        "chunk_id": "travel_medical_policy#trv-3-1-pre-existing-conditions",
+        "clause_id": "TRV-3.1",
+        "title": "Pre-existing conditions",
+        "source": "policies/travel_medical_policy.md",
+        "heading": "TRV-3.1 Pre-existing conditions",
+        "score": 3.724,
+        "preview": "Treatment for a condition diagnosed or treated in the 12 months before\ndeparture is excluded unless declared and accepted in writing...."
+      },
+      {
+        "chunk_id": "travel_medical_policy#trv-4-3-reimbursement",
+        "clause_id": "TRV-4.3",
+        "title": "Reimbursement",
+        "source": "policies/travel_medical_policy.md",
+        "heading": "TRV-4.3 Reimbursement",
+        "score": 3.655,
+        "preview": "Reimbursement is made in the currency of the original invoice at the exchange\nrate on the date of treatment. Claims are settled within 10 business days of\nreceiving complete documentation...."
+      }
+    ]
+  },
+  "coverage": {
+    "data": {
+      "coverage_status": "covered",
+      "applicable_clauses": [
+        {
+          "clause_id": "TRV-2.1",
+          "title": "Emergency medical expenses",
+          "reason": "Emergency medical expenses is the closest matching clause for this incident."
+        },
+        {
+          "clause_id": "TRV-2.6",
+          "title": "Deductible",
+          "reason": "Deductible is the closest matching clause for this incident."
+        }
+      ],
+      "deductible_note": "A USD 250 deductible applies per insured per trip.",
+      "missing_information": [],
+      "recommended_action": "Assign to a claims adjuster for damage assessment and settlement review.",
+      "confidence": 0.97
+    },
+    "validation": {
+      "target": "coverage",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "details": {
+        "cited_clauses": [
+          "TRV-2.1",
+          "TRV-2.6"
+        ]
+      }
+    }
+  },
+  "summary": {
+    "text": "Aisha Rahman submitted claim CLM-2026-0003 on 2026-03-12, seeking EUR 2,150.75 following an incident described as \"The claimant was admitted to Hospital da Luz in Lisbon with acute appendicitis and underwent an emergency appendectomy on 12 March 2026\". The submission listed 3 supporting items.\n\nCoverage triage indicates the claim is covered under TRV-2.1 (Emergency medical expenses). A deductible applies per the policy schedule. This is a triage indication only and not a final coverage decision.\n\nNext action: Assign to a claims adjuster for damage assessment and settlement review.",
+    "validation": {
+      "target": "summary",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "details": {
+        "word_count": 90
+      }
+    }
+  },
+  "decision": {
+    "status": "auto_approve",
+    "reasons": [
+      "All guardrail checks passed"
+    ],
+    "review_triggers": [],
+    "auto_approval_threshold": 0.85
+  },
+  "warnings": [
+    "PII redacted from document before prompting: ['EMAIL', 'PHONE', 'SSN']"
+  ],
+  "usage": [
+    {
+      "model_id": "us.anthropic.claude-3-5-sonnet-20241022-v2:0",
+      "model_label": "Claude 3.5 Sonnet v2",
+      "latency_ms": 2672.4,
+      "input_tokens": 332,
+      "output_tokens": 30,
+      "cost_usd": 0.001446,
+      "stop_reason": "end_turn",
+      "simulated": true,
+      "stage": "classification"
+    },
+    {
+      "model_id": "us.anthropic.claude-3-5-haiku-20241022-v1:0",
+      "model_label": "Claude 3.5 Haiku",
+      "latency_ms": 1190.6,
+      "input_tokens": 458,
+      "output_tokens": 179,
+      "cost_usd": 0.001082,
+      "stop_reason": "end_turn",
+      "simulated": true,
+      "stage": "extraction"
+    },
+    {
+      "model_id": "us.anthropic.claude-3-5-sonnet-20241022-v2:0",
+      "model_label": "Claude 3.5 Sonnet v2",
+      "latency_ms": 3077.3,
+      "input_tokens": 645,
+      "output_tokens": 156,
+      "cost_usd": 0.004275,
+      "stop_reason": "end_turn",
+      "simulated": true,
+      "stage": "coverage"
+    },
+    {
+      "model_id": "anthropic.claude-3-haiku-20240307-v1:0",
+      "model_label": "Claude 3 Haiku",
+      "latency_ms": 738.2,
+      "input_tokens": 746,
+      "output_tokens": 146,
+      "cost_usd": 0.000369,
+      "stop_reason": "end_turn",
+      "simulated": true,
+      "stage": "summary"
+    }
+  ],
+  "totals": {
+    "latency_ms": 6.4,
+    "stage_latency_ms": {
+      "fetch": 1.5,
+      "classify": 0.8,
+      "extract": 0.8,
+      "retrieve": 0.2,
+      "coverage": 0.3,
+      "summary": 2.2
+    },
+    "input_tokens": 2181,
+    "output_tokens": 511,
+    "cost_usd": 0.007172
+  },
+  "policy_source": {
+    "documents": 4,
+    "chunks": 39,
+    "clauses": 39,
+    "retrieval": "bm25"
+  }
+}

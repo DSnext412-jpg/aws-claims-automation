@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Stored results{% endblock %}
+{% block content %}
+<h1>Stored results</h1>
+<p class="sub">Every processed claim is written to the results prefix in the object store and mirrored
+locally for easy inspection.</p>
+<section class="card">
+  {% if results %}
+  <table>
+    <thead><tr><th>Claim</th><th>Decision</th><th>Mode</th><th>Created</th><th></th></tr></thead>
+    <tbody>
+      {% for row in results %}
+      <tr>
+        <td class="mono small">{{ row.claim }}</td>
+        <td><span class="badge {{ row.decision }}">{{ row.decision|replace('_', ' ') }}</span></td>
+        <td class="small">{{ row.mode }}</td>
+        <td class="small muted">{{ row.created_at }}</td>
+        <td><a class="small" href="{{ url_for('download_result', name=row.name) }}">JSON</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">No results yet. <a href="{{ url_for('index') }}">Process a claim</a> to create one.</p>
+  {% endif %}
+</section>
+{% endblock %}

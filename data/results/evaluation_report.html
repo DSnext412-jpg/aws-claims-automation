@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Claim automation - model evaluation</title>
+<style>
+  :root { color-scheme: light; }
+  body { font-family: ui-sans-serif, system-ui, Segoe UI, Arial, sans-serif;
+         margin: 0; padding: 40px; background: #f5f7fb; color: #16202c; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .sub { color: #5a6b80; margin-bottom: 24px; }
+  .banner { background: #fff4e5; border: 1px solid #f0c07a; color: #7a4b00;
+             padding: 12px 16px; border-radius: 10px; margin-bottom: 24px;
+             font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; background: #fff;
+           border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(16,24,40,.06); }
+  th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid #e8edf5;
+            font-size: 13px; vertical-align: top; }
+  th { background: #eef2f8; font-size: 12px; text-transform: uppercase;
+        letter-spacing: .04em; color: #4a5b70; }
+  tr:last-child td { border-bottom: none; }
+  code { font-size: 11px; color: #5a6b80; }
+  .ok { color: #0a7a3d; text-align: center; }
+  .bad { color: #b42318; text-align: center; }
+  .section { margin-top: 36px; }
+  .foot { margin-top: 28px; font-size: 12px; color: #6b7c91; }
+  h2 { font-size: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Claim document automation - model evaluation</h1>
+  <div class="sub">Generated 2026-12-11T12:46:18+00:00 ·
+      mode <strong>local</strong> ·
+      3 sample claim(s)</div>
+  <div class="banner">SIMULATED RESULTS - produced by the offline mock profiles, not by live Bedrock models. Run `python -m app.cli evaluate --live` on AWS for real measurements.</div>
+
+  <table>
+    <thead><tr>
+      <th>Model</th><th>JSON valid</th><th>Field accuracy</th>
+      <th>Critical fields</th><th>Decision match</th><th>Validation</th>
+      <th>Latency (ms)</th><th>Cost / claim</th>
+    </tr></thead>
+    <tbody>
+            <tr>
+              <td><strong>Claude 3.5 Sonnet v2</strong><br>
+                  <code>us.anthropic.claude-3-5-sonnet-20241022-v2:0</code></td>
+              <td>100%</td>
+              <td>100%</td>
+              <td>100%</td>
+              <td>100%</td>
+              <td>0.90</td>
+              <td>3060</td>
+              <td>$0.01100</td>
+            </tr>
+            <tr>
+              <td><strong>Claude 3.5 Haiku</strong><br>
+                  <code>us.anthropic.claude-3-5-haiku-20241022-v1:0</code></td>
+              <td>100%</td>
+              <td>100%</td>
+              <td>100%</td>
+              <td>100%</td>
+              <td>0.90</td>
+              <td>1201</td>
+              <td>$0.00700</td>
+            </tr>
+            <tr>
+              <td><strong>Claude 3 Haiku</strong><br>
+                  <code>anthropic.claude-3-haiku-20240307-v1:0</code></td>
+              <td>100%</td>
+              <td>100%</td>
+              <td>100%</td>
+              <td>100%</td>
+              <td>0.85</td>
+              <td>870</td>
+              <td>$0.00700</td>
+            </tr>
+            <tr>
+              <td><strong>Amazon Nova Pro</strong><br>
+                  <code>amazon.nova-pro-v1:0</code></td>
+              <td>100%</td>
+              <td>100%</td>
+              <td>100%</td>
+              <td>100%</td>
+              <td>0.90</td>
+              <td>1453</td>
+              <td>$0.00700</td>
+            </tr>
+            <tr>
+              <td><strong>Amazon Nova Lite</strong><br>
+                  <code>amazon.nova-lite-v1:0</code></td>
+              <td>100%</td>
+              <td>76%</td>
+              <td>100%</td>
+              <td>100%</td>
+              <td>0.85</td>
+              <td>537</td>
+              <td>$0.00600</td>
+            </tr></tbody>
+  </table>
+
+  <div class="section">
+    <h2>Per-document field checks</h2>
+    <table>
+      <thead><tr>
+        <th>Model</th><th>Document</th>
+        <th>Claim ref</th> <th>Claimant</th> <th>Policy no.</th> <th>Policy type</th> <th>Incident date</th> <th>Claim amount</th> <th>Description</th>
+        <th>Validation</th>
+      </tr></thead>
+      <tbody><tr><td>Claude 3.5 Sonnet v2</td><td>CLM-2026-0001_auto_collision.txt</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td>1.00</td></tr><tr><td>Claude 3.5 Sonnet v2</td><td>CLM-2026-0002_property_water_damage.txt</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td>0.70</td></tr><tr><td>Claude 3.5 Sonnet v2</td><td>CLM-2026-0003_travel_medical.txt</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td>1.00</td></tr><tr><td>Claude 3.5 Haiku</td><td>CLM-2026-0001_auto_collision.txt</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td>1.00</td></tr><tr><td>Claude 3.5 Haiku</td><td>CLM-2026-0002_property_water_damage.txt</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td>0.70</td></tr><tr><td>Claude 3.5 Haiku</td><td>CLM-2026-0003_travel_medical.txt</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td>1.00</td></tr><tr><td>Claude 3 Haiku</td><td>CLM-2026-0001_auto_collision.txt</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td>0.95</td></tr><tr><td>Claude 3 Haiku</td><td>CLM-2026-0002_property_water_damage.txt</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td>0.65</td></tr><tr><td>Claude 3 Haiku</td><td>CLM-2026-0003_travel_medical.txt</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td>0.95</td></tr><tr><td>Amazon Nova Pro</td><td>CLM-2026-0001_auto_collision.txt</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td>1.00</td></tr><tr><td>Amazon Nova Pro</td><td>CLM-2026-0002_property_water_damage.txt</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td>0.70</td></tr><tr><td>Amazon Nova Pro</td><td>CLM-2026-0003_travel_medical.txt</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td>1.00</td></tr><tr><td>Amazon Nova Lite</td><td>CLM-2026-0001_auto_collision.txt</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='bad'>✗</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='bad'>✗</td><td>0.95</td></tr><tr><td>Amazon Nova Lite</td><td>CLM-2026-0002_property_water_damage.txt</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='bad'>✗</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td>0.65</td></tr><tr><td>Amazon Nova Lite</td><td>CLM-2026-0003_travel_medical.txt</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='bad'>✗</td><td class='ok'>✓</td><td class='ok'>✓</td><td class='bad'>✗</td><td>0.95</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="foot">
+    Field accuracy is exact match after normalisation (dates parsed, amounts
+    compared numerically, description checked by keyword coverage). Cost per
+    claim covers the full four-call pipeline at list prices. In offline mode
+    latency is simulated by the mock profiles and accuracy reflects synthetic
+    quirks - treat the table as a harness demonstration only.
+  </div>
+</div>
+</body>
+</html>

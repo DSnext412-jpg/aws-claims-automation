@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Process a claim{% endblock %}
+{% block content %}
+<h1>Process a claim</h1>
+<p class="sub">Upload a claim document or pick one of the seeded samples. The pipeline classifies the
+document, extracts the claim fields, retrieves the matching policy clauses, drafts a coverage
+triage and writes an adjuster summary.</p>
+
+{% if simulated %}
+<div class="banner">
+  Offline mode: Amazon Bedrock is not being called. A deterministic mock engine stands in for the
+  models, so extraction quality and latency are simulated. Connect AWS credentials and unset
+  <span class="mono">CLAIM_BACKEND=local</span> to run against real Bedrock models.
+</div>
+{% else %}
+<div class="banner ok">Connected to Amazon Bedrock in {{ mode }} mode · bucket
+  <span class="mono">{{ bucket }}</span> · region handled by the AWS SDK.</div>
+{% endif %}
+
+<div class="grid cols-2">
+  <section class="card">
+    <h2>New submission</h2>
+    <p class="hint">Text, Markdown, PDF and DOCX are supported (PDF/DOCX need the optional extras).</p>
+    <form method="post" action="{{ url_for('process_claim') }}" enctype="multipart/form-data">
+      <label for="document_key">Sample claim</label>
+      <select id="document_key" name="document_key">
+        <option value="">— choose a document —</option>
+        {% for claim in claims %}
+        <option value="{{ claim.key }}">{{ claim.key }} · {{ (claim.size / 1024) | round(1) }} KB</option>
+        {% endfor %}
+      </select>
+
+      <label for="document">…or upload a file</label>
+      <input id="document" type="file" name="document" accept=".txt,.md,.pdf,.docx">
+
+      <label for="model">Extraction model</label>
+      <select id="model" name="model">
+        <option value="">Default: {{ role_models.extraction }}</option>
+        {% for m in models %}
+        <option value="{{ m.model_id }}">{{ m.label }} · ${{ m.input_usd_per_1k }}/1K in</option>
+        {% endfor %}
+      </select>
+
+      <button class="btn" type="submit">Process claim</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>What runs</h2>
+    <p class="hint">Four model calls, one retrieval step, three validators.</p>
+    <table>
+      <tr><th>Stage</th><th>Model role</th></tr>
+      <tr><td>Classify document</td><td class="mono small">{{ role_models.understanding }}</td></tr>
+      <tr><td>Extract fields</td><td class="mono small">{{ role_models.extraction }}</td></tr>
+      <tr><td>Coverage triage (RAG)</td><td class="mono small">{{ role_models.understanding }}</td></tr>
+      <tr><td>Adjuster summary</td><td class="mono small">{{ role_models.summary }}</td></tr>
+    </table>
+    <div class="chips">
+      <span class="chip">{{ kb_stats.documents }} policy files</span>
+      <span class="chip">{{ kb_stats.clauses }} clauses</span>
+      <span class="chip">{{ kb_stats.retrieval|upper }} retrieval</span>
+      <span class="chip">{{ claims|length }} claims in store</span>
+    </div>
+    <details>
+      <summary>Guardrails in this pipeline</summary>
+      <p class="small muted" style="margin-top:8px">
+        Strict JSON parsing, required/critical field checks, date and amount normalisation,
+        grounding of every extracted value against the source text, clause-id citation checks,
+        number grounding in the summary, PII detection and redaction, and a deterministic
+        auto-approval threshold. Anything that fails goes to human review.
+      </p>
+    </details>
+  </section>
+</div>
+
+{% if results %}
+<section class="card" style="margin-top:22px">
+  <h2>Recent results</h2>
+  <table>
+    <thead><tr><th>Claim</th><th>Decision</th><th>Mode</th><th>Created</th><th></th></tr></thead>
+    <tbody>
+      {% for row in results %}
+      <tr>
+        <td class="mono small">{{ row.claim }}</td>
+        <td><span class="badge {{ row.decision }}">{{ row.decision|replace('_', ' ') }}</span></td>
+        <td class="small">{{ row.mode }}</td>
+        <td class="small muted">{{ row.created_at }}</td>
+        <td><a class="small" href="{{ url_for('download_result', name=row.name) }}">JSON</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% block title %}{{ result.document.key }}{% endblock %}
+{% block content %}
+{% set extraction = result.extraction.data %}
+{% set coverage = result.coverage.data %}
+{% set summary_validation = result.summary.validation %}
+
+<h1>{{ extraction.claim_reference or result.document.key }}</h1>
+<p class="sub">
+  <span class="badge {{ result.decision.status }}">{{ result.decision.status|replace('_', ' ') }}</span>
+  <span class="mono small" style="margin-left:10px">{{ result.document.key }}</span>
+</p>
+
+{% if simulated %}
+<div class="banner">Offline demo: extraction, coverage and summary were produced by the
+  deterministic mock engine, not by a live foundation model.</div>
+{% endif %}
+
+<div class="kpis">
+  <div class="kpi"><div class="k">Document type</div><div class="v">{{ result.classification.doc_type|replace('_', ' ') }}</div></div>
+  <div class="kpi"><div class="k">Pipeline latency</div><div class="v">{{ result.totals.latency_ms|round|int }} ms</div></div>
+  <div class="kpi"><div class="k">Estimated cost</div><div class="v">${{ "%.5f"|format(result.totals.cost_usd) }}</div></div>
+  <div class="kpi"><div class="k">Tokens</div><div class="v">{{ result.totals.input_tokens + result.totals.output_tokens }}</div></div>
+  <div class="kpi"><div class="k">Summary check</div><div class="v">{{ summary_validation.score if summary_validation else "n/a" }}</div></div>
+</div>
+
+{% if result.decision.status != 'auto_approve' %}
+<div class="banner">
+  <strong>Human review required.</strong>
+  <ul style="margin:8px 0 0 18px; padding:0">
+    {% for reason in result.decision.reasons %}<li>{{ reason }}</li>{% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<div class="grid cols-2">
+  <section class="card">
+    <h2>Extracted fields</h2>
+    <p class="hint">Normalised to the claim data contract, then validated against the source.</p>
+    <table>
+      <tbody>
+        {% for label, value in fields %}
+        <tr><th style="width:38%">{{ label }}</th><td>{{ value }}</td></tr>
+        {% endfor %}
+        <tr><th>Supporting items</th><td>{{ extraction.documents_provided|length if extraction.documents_provided else 0 }}</td></tr>
+        <tr><th>Confidence</th><td>{{ extraction.confidence if extraction.confidence is not none else "—" }}</td></tr>
+        <tr><th>Extraction score</th><td>{{ result.extraction.validation.score if result.extraction.validation else "—" }}</td></tr>
+      </tbody>
+    </table>
+    {% if extraction.incident_description %}
+    <details open>
+      <summary>Incident description (as extracted)</summary>
+      <p class="small muted" style="margin-top:8px">{{ extraction.incident_description }}</p>
+    </details>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>Coverage triage</h2>
+    <p class="hint">Grounded only in retrieved policy clauses — a triage, not a final decision.</p>
+    <p><span class="badge neutral">{{ (coverage.coverage_status or "unknown")|replace('_', ' ') }}</span></p>
+    {% if coverage.applicable_clauses %}
+    <table>
+      <thead><tr><th>Clause</th><th>Why it applies</th></tr></thead>
+      <tbody>
+        {% for clause in coverage.applicable_clauses %}
+        <tr>
+          <td class="mono small"><strong>{{ clause.clause_id }}</strong><br>{{ clause.title }}</td>
+          <td class="small">{{ clause.reason }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+    {% if coverage.deductible_note %}
+    <p class="small" style="margin-top:12px"><strong>Deductible:</strong> {{ coverage.deductible_note }}</p>
+    {% endif %}
+    {% if coverage.missing_information %}
+    <p class="small" style="margin-top:10px"><strong>Missing information:</strong></p>
+    <ul class="small muted">{% for item in coverage.missing_information %}<li>{{ item }}</li>{% endfor %}</ul>
+    {% endif %}
+    <p class="small" style="margin-top:12px"><strong>Recommended action:</strong> {{ coverage.recommended_action }}</p>
+  </section>
+</div>
+
+<div class="grid cols-2" style="margin-top:20px">
+  <section class="card">
+    <h2>Adjuster summary</h2>
+    <p class="hint">{{ summary_validation.details.word_count if summary_validation and summary_validation.details else "" }} words ·
+      validation {{ summary_validation.score if summary_validation else "n/a" }}</p>
+    <div class="summary">
+      {% for paragraph in result.summary.text.split("\n\n") %}
+      <p>{{ paragraph }}</p>
+      {% endfor %}
+    </div>
+
+    <form method="post" action="{{ url_for('feedback') }}" style="margin-top:22px; border-top:1px solid var(--line); padding-top:6px">
+      <input type="hidden" name="audit_id" value="{{ result.audit_id }}">
+      <input type="hidden" name="document_key" value="{{ result.document.key }}">
+      <label>Was this summary useful?</label>
+      <label style="font-weight:400; display:inline-flex; gap:6px; align-items:center; margin-right:18px">
+        <input type="radio" name="rating" value="up" required> Helpful
+      </label>
+      <label style="font-weight:400; display:inline-flex; gap:6px; align-items:center; margin:0">
+        <input type="radio" name="rating" value="down"> Needs work
+      </label>
+      <label for="comment">Comment (optional)</label>
+      <textarea id="comment" name="comment" placeholder="What was wrong or missing?"></textarea>
+      <label for="corrected_summary">Corrected summary (optional)</label>
+      <textarea id="corrected_summary" name="corrected_summary" placeholder="Paste the version you would have written"></textarea>
+      <button class="btn" type="submit">Send feedback</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Evidence &amp; audit</h2>
+    <p class="hint">Retrieved policy clauses used for the triage.</p>
+    <table>
+      <thead><tr><th>Clause</th><th>Source</th><th>Score</th></tr></thead>
+      <tbody>
+        {% for cite in result.policy_context.citations %}
+        <tr>
+          <td class="small"><strong>{{ cite.clause_id or "—" }}</strong><br>{{ cite.title }}</td>
+          <td class="mono small">{{ cite.source }}</td>
+          <td class="small">{{ cite.score }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <details style="margin-top:16px">
+      <summary>Validation findings ({{ issues|length }})</summary>
+      {% if issues %}
+        {% for issue in issues %}
+        <div class="issue">
+          <span class="lvl-{{ issue.level }}">{{ issue.level|upper }}</span>
+          <span class="mono small">[{{ issue.stage }}] {{ issue.code }}</span><br>
+          <span class="small">{{ issue.message }}</span>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p class="small muted" style="margin-top:8px">No issues raised by the three validators.</p>
+      {% endif %}
+    </details>
+
+    <details>
+      <summary>Model usage and cost</summary>
+      <table style="margin-top:8px">
+        <thead><tr><th>Stage</th><th>Model</th><th>Tokens</th><th>Cost</th></tr></thead>
+        <tbody>
+          {% for row in result.usage %}
+          <tr>
+            <td class="small">{{ row.stage }}</td>
+            <td class="mono small">{{ row.model_id }}</td>
+            <td class="small">{{ (row.input_tokens or 0) + (row.output_tokens or 0) }}</td>
+            <td class="small">${{ "%.6f"|format(row.cost_usd or 0) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </details>
+
+    <details>
+      <summary>Raw result JSON</summary>
+      <p class="small" style="margin-top:8px">
+        <a href="{{ url_for('download_result', name=result_name) }}">Download result JSON</a>
+        · audit id <span class="mono">{{ result.audit_id }}</span>
+      </p>
+    </details>
+  </section>
+</div>
+
+<p style="margin-top:24px"><a class="btn secondary" href="{{ url_for('index') }}">← Process another claim</a></p>
+{% endblock %}

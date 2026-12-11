@@ -1,0 +1,15 @@
+{
+  "name": "summarize_claim",
+  "version": "1.3.0",
+  "task": "summary",
+  "description": "Adjuster-facing narrative built strictly from the validated extraction and coverage triage.",
+  "owner": "claims-automation",
+  "model_role": "summary",
+  "system": "You write concise, factual claim summaries for insurance adjusters. You use only the supplied facts. You never add names, amounts, dates, diagnoses or legal conclusions that are not in the input.",
+  "template": "Write a concise claim summary for a claims adjuster.\n\nEXTRACTED CLAIM DATA (validated):\n$extracted_info\n\nCOVERAGE TRIAGE:\n$coverage_assessment\n\nPOLICY EXTRACTS:\n$policy_context\n\nINSTRUCTIONS:\n- 80 to 140 words, in the third person, plain business English.\n- Paragraph 1: who claimed, what happened, when, and for how much.\n- Paragraph 2: likely coverage position with the clause id(s) cited, and any deductible.\n- Paragraph 3: the single next action for the adjuster.\n- Do not repeat full policy numbers; refer to them in short form.\n- Do not use bullet points, markdown or headings.\n- Never include personal contact data (email, phone, national id).\n\nSUMMARY:",
+  "required_vars": ["extracted_info", "coverage_assessment", "policy_context"],
+  "optional_vars": [],
+  "temperature": 0.3,
+  "max_tokens": 500,
+  "output_format": "text"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "classify_document",
+  "version": "1.1.0",
+  "task": "classification",
+  "description": "Identify the claim product line before extraction so the right policy knowledge is retrieved.",
+  "owner": "claims-automation",
+  "model_role": "understanding",
+  "system": "You classify insurance claim documents. Answer with a single valid JSON object and nothing else.",
+  "template": "Classify the claim document into exactly one of these categories: $doc_types.\n\nRules:\n- Use the incident narrative, the policy type and the evidence list.\n- If the product line is genuinely ambiguous, return \"other\".\n- Do not guess a claim amount or any other value.\n\nReturn JSON with this shape:\n{\n  \"doc_type\": \"one of the categories\",\n  \"confidence\": 0.0,\n  \"rationale\": \"one short sentence\"\n}\n\nDOCUMENT:\n<<<\n$document_text\n>>>\n\nJSON:",
+  "required_vars": ["doc_types", "document_text"],
+  "optional_vars": [],
+  "temperature": 0.0,
+  "max_tokens": 200,
+  "output_format": "json"
+}

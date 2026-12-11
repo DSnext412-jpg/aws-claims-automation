@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+data/store/
+data/uploads/
+data/iam-policy.generated.json
+data/feedback.jsonl
+*.log
+.DS_Store
+Thumbs.db

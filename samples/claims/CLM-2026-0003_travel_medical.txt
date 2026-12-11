@@ -1,0 +1,31 @@
+CLAIM SUBMISSION FORM - TRAVEL MEDICAL
+======================================
+Claim reference: CLM-2026-0003
+Claimant: Aisha Rahman
+Policy number: POL-TR-55210
+Policy type: Travel Medical
+Incident date: 12/03/2026
+Reported date: 13/03/2026
+Claim amount: EUR 2,150.75
+Deductible: EUR 250.00
+Trip reference: TRV-8842-LIS
+
+INCIDENT DESCRIPTION
+
+The claimant was admitted to Hospital da Luz in Lisbon with acute appendicitis
+and underwent an emergency appendectomy on 12 March 2026. The hospital settled
+the surgical fees directly and the claimant paid the remaining consultation and
+medication costs out of pocket.
+
+DOCUMENTS PROVIDED
+
+- Hospital discharge summary
+- Itemised invoice from Hospital da Luz
+- Proof of payment for medication
+
+PATIENT DETAILS
+
+Date of birth: 1988-07-04
+National ID (SSN): 512-88-9043
+Phone: +44 20 7946 0912
+Email: aisha.rahman@example.co.uk

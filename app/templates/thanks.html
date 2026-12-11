@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Feedback recorded{% endblock %}
+{% block content %}
+<section class="card" style="max-width:560px; margin:60px auto; text-align:center">
+  <h1 style="font-size:22px">Feedback recorded</h1>
+  <p class="muted">Thank you — the rating, comment and any corrected summary were appended to the
+    feedback log for the evaluation loop.</p>
+  <p><a class="btn" href="{{ url_for('index') }}">Process another claim</a></p>
+</section>
+{% endblock %}

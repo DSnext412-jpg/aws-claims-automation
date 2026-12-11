@@ -1,0 +1,30 @@
+CLAIM SUBMISSION FORM
+=====================
+Claim reference: CLM-2026-0001
+Claimant: Maria Gonzalez
+Policy number: POL-88421
+Policy type: Personal Auto
+Incident date: 2026-02-14
+Reported date: 2026-02-15 09:12
+Claim amount: USD 4,850.00
+Deductible: USD 500.00
+Channel: Mobile app upload
+
+INCIDENT DESCRIPTION
+
+Rear-ended while stopped at a traffic light on Highway 101 near San Jose.
+The third-party vehicle failed to brake in time and struck the rear bumper
+and tailgate. A police report was filed (Case 2026-0214-118). No injuries
+were reported. The vehicle was towed to Bay Auto Body for repair.
+
+DOCUMENTS PROVIDED
+
+- Police report, Case 2026-0214-118
+- Repair estimate from Bay Auto Body
+- Six photographs of the damage
+
+CONTACT DETAILS
+
+Email: maria.gonzalez@example.com
+Phone: +1 408 555 0142
+Preferred contact: email

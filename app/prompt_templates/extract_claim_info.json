@@ -1,0 +1,15 @@
+{
+  "name": "extract_claim_info",
+  "version": "1.4.0",
+  "task": "extraction",
+  "description": "Schema-constrained first-pass extraction from a claim submission form.",
+  "owner": "claims-automation",
+  "model_role": "extraction",
+  "system": "You are a meticulous insurance claims data-extraction engine. You return only valid JSON. You never invent, normalise away or guess values that are not in the document. Unreadable or absent values are null.",
+  "template": "Extract the claim fields from the document below.\n\nREQUIRED JSON SHAPE:\n$schema\n\nRULES:\n1. Copy identifiers and names verbatim from the document.\n2. Normalise the incident date to YYYY-MM-DD.\n3. Normalise the claim amount to an object with a numeric value and an ISO-4217 currency code (USD, EUR, GBP, INR, ...).\n4. Use null for any field that is not present. Do not fabricate values.\n5. documents_provided is an array of evidence items; use [] when none are listed.\n6. confidence is your own 0.0-1.0 confidence in the overall extraction.\n7. Output JSON only - no markdown fences, no commentary.\n\nDOCUMENT:\n<<<\n$document_text\n>>>\n\nJSON:",
+  "required_vars": ["schema", "document_text"],
+  "optional_vars": [],
+  "temperature": 0.0,
+  "max_tokens": 1200,
+  "output_format": "json"
+}

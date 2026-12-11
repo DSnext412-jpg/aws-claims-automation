@@ -1,0 +1,35 @@
+{
+  "samples/claims/CLM-2026-0001_auto_collision.txt": {
+    "claim_reference": "CLM-2026-0001",
+    "claimant_name": "Maria Gonzalez",
+    "policy_number": "POL-88421",
+    "policy_type": "Personal Auto",
+    "incident_date": "2026-02-14",
+    "claim_amount": {"value": 4850.0, "currency": "USD"},
+    "incident_description_keywords": ["rear-ended", "highway 101", "bumper", "tow", "no injuries"],
+    "doc_type": "auto_collision",
+    "expected_decision": "auto_approve"
+  },
+  "samples/claims/CLM-2026-0002_property_water_damage.txt": {
+    "claim_reference": "CLM-2026-0002",
+    "claimant_name": "Devon Clarke",
+    "policy_number": null,
+    "policy_type": "Homeowners",
+    "incident_date": "2026-01-29",
+    "claim_amount": {"value": 18400.0, "currency": "USD"},
+    "incident_description_keywords": ["pipe", "kitchen", "water", "floor"],
+    "doc_type": "property_damage",
+    "expected_decision": "human_review"
+  },
+  "samples/claims/CLM-2026-0003_travel_medical.txt": {
+    "claim_reference": "CLM-2026-0003",
+    "claimant_name": "Aisha Rahman",
+    "policy_number": "POL-TR-55210",
+    "policy_type": "Travel Medical",
+    "incident_date": "2026-03-12",
+    "claim_amount": {"value": 2150.75, "currency": "EUR"},
+    "incident_description_keywords": ["appendicitis", "lisbon", "appendectomy"],
+    "doc_type": "travel_medical",
+    "expected_decision": "auto_approve"
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "audit_id": "clm-ff70791d72cb",
+  "created_at": "2026-12-11T12:46:18+00:00",
+  "mode": "local",
+  "models_simulated": true,
+  "document": {
+    "key": "claims/CLM-2026-0001_auto_collision.txt",
+    "chars": 825,
+    "truncated": false,
+    "content_type": "text/plain"
+  },
+  "pii": {
+    "document_redactions": {
+      "EMAIL": 1,
+      "PHONE": 1
+    },
+    "summary_redactions": {}
+  },
+  "classification": {
+    "doc_type": "auto_collision",
+    "confidence": 0.95,
+    "rationale": "Matched the policy type and incident narrative.",
+    "parse_ok": true
+  },
+  "extraction": {
+    "data": {
+      "claim_reference": "CLM-2026-0001",
+      "claimant_name": "Maria Gonzalez",
+      "policy_number": "POL-88421",
+      "policy_type": "Personal Auto",
+      "incident_date": "2026-02-14",
+      "claim_amount": {
+        "value": 4850.0,
+        "currency": "USD"
+      },
+      "incident_description": "Rear-ended while stopped at a traffic light on Highway 101 near San Jose. The third-party vehicle failed to brake in time and struck the rear bumper and tailgate. A police report was filed (Case 2026-0214-118). No injuries were reported. The vehicle was towed to Bay Auto Body for repair.",
+      "documents_provided": [
+        "Police report, Case 2026-0214-118",
+        "Repair estimate from Bay Auto Body",
+        "Six photographs of the damage"
+      ],
+      "confidence": 0.94
+    },
+    "validation": {
+      "target": "extraction",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "details": {
+        "confidence": 0.94,
+        "fields_present": 9,
+        "fields_expected": 9,
+        "json_parse_ok": true,
+        "fenced": false
+      }
+    }
+  },
+  "policy_context": {
+    "query": "auto collision Personal Auto Rear-ended while stopped at a traffic light on Highway 101 near San Jose. The third-party vehicle failed to brake in time and struck the rear bumper and tailgate. A police report was filed (Case 2026-0214-118). No injuries were reported. The vehicle was towed to Bay Auto Body for repair. coverage benefit limit deductible",
+    "retrieval": "bm25",
+    "sources_filter": [
+      "auto_policy.md"
+    ],
+    "citations": [
+      {
+        "chunk_id": "auto_policy#aut-3-2-collision-coverage",
+        "clause_id": "AUT-3.2",
+        "title": "Collision coverage",
+        "source": "policies/auto_policy.md",
+        "heading": "AUT-3.2 Collision coverage",
+        "score": 20.492,
+        "preview": "Collision coverage pays for direct and accidental damage to the insured vehicle\ncaused by impact with another vehicle or object, up to the vehicle's actual cash\nvalue at the time of loss. The standard..."
+      },
+      {
+        "chunk_id": "auto_policy#aut-2-3-third-party-property-damage-liability",
+        "clause_id": "AUT-2.3",
+        "title": "Third-party property damage liability",
+        "source": "policies/auto_policy.md",
+        "heading": "AUT-2.3 Third-party property damage liability",
+        "score": 9.431,
+        "preview": "The insurer pays up to USD 50,000 per incident for damage to third-party\nproperty. The policy deductible does not apply to liability claims...."
+      },
+      {
+        "chunk_id": "auto_policy#aut-5-1-notification-and-evidence",
+        "clause_id": "AUT-5.1",
+        "title": "Notification and evidence",
+        "source": "policies/auto_policy.md",
+        "heading": "AUT-5.1 Notification and evidence",
+        "score": 9.173,
+        "preview": "The insured must notify the insurer within 14 days of the incident and provide\na police report where one was filed, photographs of the damage and a repair\nestimate. Missing evidence does not automatic..."
+      },
+      {
+        "chunk_id": "auto_policy#aut-3-3-comprehensive-coverage",
+        "clause_id": "AUT-3.3",
+        "title": "Comprehensive coverage",
+        "source": "policies/auto_policy.md",
+        "heading": "AUT-3.3 Comprehensive coverage",
+        "score": 8.357,
+        "preview": "Comprehensive coverage pays for damage not caused by collision, including\ntheft, fire, vandalism, hail and animal strike, up to actual cash value. A\nUSD 250 deductible applies...."
+      }
+    ]
+  },
+  "coverage": {
+    "data": {
+      "coverage_status": "covered",
+      "applicable_clauses": [
+        {
+          "clause_id": "AUT-3.2",
+          "title": "Collision coverage",
+          "reason": "Collision coverage is the closest matching clause for this incident."
+        },
+        {
+          "clause_id": "AUT-2.3",
+          "title": "Third-party property damage liability",
+          "reason": "Third-party property damage liability is the closest matching clause for this incident."
+        }
+      ],
+      "deductible_note": "The standard deductible is USD 500 per claim.",
+      "missing_information": [],
+      "recommended_action": "Assign to a claims adjuster for damage assessment and settlement review.",
+      "confidence": 0.93
+    },
+    "validation": {
+      "target": "coverage",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "details": {
+        "cited_clauses": [
+          "AUT-3.2",
+          "AUT-2.3"
+        ]
+      }
+    }
+  },
+  "summary": {
+    "text": "Maria Gonzalez submitted claim CLM-2026-0001 on 2026-02-14, seeking USD 4,850.00 following an incident described as \"Rear-ended while stopped at a traffic light on Highway 101 near San Jose\". The submission listed 3 supporting items.\n\nCoverage triage indicates the claim is covered under AUT-3.2 (Collision coverage). A deductible applies per the policy schedule. This is a triage indication only and not a final coverage decision.\n\nNext action: Assign to a claims adjuster for damage assessment and settlement review.",
+    "validation": {
+      "target": "summary",
+      "ok": true,
+      "score": 1.0,
+      "issues": [],
+      "details": {
+        "word_count": 80
+      }
+    }
+  },
+  "decision": {
+    "status": "auto_approve",
+    "reasons": [
+      "All guardrail checks passed"
+    ],
+    "review_triggers": [],
+    "auto_approval_threshold": 0.85
+  },
+  "warnings": [
+    "PII redacted from document before prompting: ['EMAIL', 'PHONE']"
+  ],
+  "usage": [
+    {
+      "model_id": "us.anthropic.claude-3-5-sonnet-20241022-v2:0",
+      "model_label": "Claude 3.5 Sonnet v2",
+      "latency_ms": 2672.4,
+      "input_tokens": 320,
+      "output_tokens": 30,
+      "cost_usd": 0.00141,
+      "stop_reason": "end_turn",
+      "simulated": true,
+      "stage": "classification"
+    },
+    {
+      "model_id": "us.anthropic.claude-3-5-haiku-20241022-v1:0",
+      "model_label": "Claude 3.5 Haiku",
+      "latency_ms": 1196.0,
+      "input_tokens": 447,
+      "output_tokens": 183,
+      "cost_usd": 0.00109,
+      "stop_reason": "end_turn",
+      "simulated": true,
+      "stage": "extraction"
+    },
+    {
+      "model_id": "us.anthropic.claude-3-5-sonnet-20241022-v2:0",
+      "model_label": "Claude 3.5 Sonnet v2",
+      "latency_ms": 2896.0,
+      "input_tokens": 709,
+      "output_tokens": 164,
+      "cost_usd": 0.004587,
+      "stop_reason": "end_turn",
+      "simulated": true,
+      "stage": "coverage"
+    },
+    {
+      "model_id": "anthropic.claude-3-haiku-20240307-v1:0",
+      "model_label": "Claude 3 Haiku",
+      "latency_ms": 861.3,
+      "input_tokens": 819,
+      "output_tokens": 129,
+      "cost_usd": 0.000366,
+      "stop_reason": "end_turn",
+      "simulated": true,
+      "stage": "summary"
+    }
+  ],
+  "totals": {
+    "latency_ms": 12.9,
+    "stage_latency_ms": {
+      "fetch": 1.9,
+      "classify": 0.6,
+      "extract": 6.8,
+      "retrieve": 0.2,
+      "coverage": 0.7,
+      "summary": 2.2
+    },
+    "input_tokens": 2295,
+    "output_tokens": 506,
+    "cost_usd": 0.007453
+  },
+  "policy_source": {
+    "documents": 4,
+    "chunks": 39,
+    "clauses": 39,
+    "retrieval": "bm25"
+  }
+}
