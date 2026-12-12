@@ -1,13 +1,3 @@
-"""Flask front end for the claim automation POC.
-
-Routes
-    GET  /                 upload form + sample claims + recent results
-    POST /process          upload or pick a claim, run the pipeline
-    POST /feedback         capture adjuster feedback (JSONL)
-    GET  /results          stored result artefacts
-    GET  /results/<name>   download a result JSON
-    GET  /health           liveness probe
-"""
 
 from __future__ import annotations
 
