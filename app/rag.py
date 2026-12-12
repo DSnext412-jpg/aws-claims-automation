@@ -1,10 +1,3 @@
-"""Policy knowledge base and retrieval (the RAG component).
-
-Chunking is heading-aware: every policy clause becomes one retrievable unit
-with a stable ``clause_id`` and source anchor. Retrieval defaults to BM25, which
-is deterministic, free and runs offline. An embedding backend (Titan Text
-Embeddings v2) can be plugged in for semantic search without changing callers.
-"""
 
 from __future__ import annotations
 
