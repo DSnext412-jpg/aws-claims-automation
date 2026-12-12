@@ -1,8 +1,3 @@
-"""Central configuration for the claims automation POC.
-
-Everything is environment driven so the same code runs against real AWS or
-against a fully local sandbox (used for development, CI and offline demos).
-"""
 
 from __future__ import annotations
 
