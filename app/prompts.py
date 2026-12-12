@@ -1,10 +1,4 @@
-"""Versioned prompt template manager.
 
-Templates live as JSON files so they can be reviewed, diffed and versioned like
-code, while non-engineers can edit wording safely. Rendering uses
-``string.Template`` (``$var``) rather than ``str.format`` so literal JSON braces
-inside prompts do not have to be escaped.
-"""
 
 from __future__ import annotations
 
