@@ -1,9 +1,3 @@
-"""Offline evaluation harness: golden labels, field accuracy, cost and latency.
-
-The harness is deliberately model-agnostic - on AWS it runs the real Bedrock
-invoker, locally it runs the deterministic mock. Results always record which
-one was used so a simulated table can never be passed off as a live benchmark.
-"""
 
 from __future__ import annotations
 
