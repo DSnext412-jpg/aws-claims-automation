@@ -1,10 +1,3 @@
-"""Content validation and guardrails.
-
-Three jobs:
-1. Parse model output into JSON even when it is wrapped in prose/fences.
-2. Enforce the claim data contract and detect ungrounded (hallucinated) values.
-3. Redact personal data before anything is stored, displayed or summarised.
-"""
 
 from __future__ import annotations
 
