@@ -1,9 +1,4 @@
-"""Bedrock model catalogue used for selection, costing and comparison.
 
-Prices are approximate on-demand list prices (USD per 1K tokens) and are used
-only for relative cost estimates inside the POC. Always re-check the current
-Amazon Bedrock pricing page before committing to a production budget.
-"""
 
 from __future__ import annotations
 
