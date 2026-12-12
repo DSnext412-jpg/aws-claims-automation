@@ -1,12 +1,4 @@
-"""End-to-end claim processing pipeline.
 
-    fetch -> classify -> extract -> validate -> retrieve policy -> coverage
-          -> summarise -> validate -> decide -> persist
-
-Every stage records model, tokens, cost and latency. All model output is treated
-as untrusted: it must pass the JSON parser and the content validator before it
-can influence the decision.
-"""
 
 from __future__ import annotations
 
