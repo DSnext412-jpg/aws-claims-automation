@@ -1,8 +1,3 @@
-"""Document storage abstraction: Amazon S3 in the cloud, a local folder offline.
-
-Keeping the S3 calls behind this interface means the processor, web app and
-evaluation harness are identical in both modes - no mocked glue in the pipeline.
-"""
 
 from __future__ import annotations
 
