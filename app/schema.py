@@ -1,8 +1,3 @@
-"""Single source of truth for the claim data contract.
-
-The exact same schema text is injected into the extraction prompt and used by
-the validator, so the model and the guardrails can never drift apart.
-"""
 
 from __future__ import annotations
 
