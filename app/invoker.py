@@ -1,10 +1,3 @@
-"""Model invocation layer.
-
-A single ``invoke()`` contract hides the differences between the Bedrock
-Converse API, legacy text-completion models and the deterministic offline mock.
-Every call returns a ``Completion`` with tokens, latency, estimated cost and a
-``simulated`` flag for auditability.
-"""
 
 from __future__ import annotations
 
