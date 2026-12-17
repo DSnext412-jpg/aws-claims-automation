@@ -1,13 +1,3 @@
-#!/usr/bin/env python
-"""One-command POC demo.
-
-    python run_poc.py                    # auto: AWS if credentials exist, else local
-    python run_poc.py --backend local    # fully offline, deterministic
-    python run_poc.py --backend aws --models amazon.nova-pro-v1:0
-
-Seeds the store, processes every sample claim end to end and writes the model
-comparison report to results/.
-"""
 
 from __future__ import annotations
 
