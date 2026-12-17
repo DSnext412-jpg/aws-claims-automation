@@ -1,11 +1,3 @@
-"""Deterministic offline stand-ins for Bedrock.
-
-This is what lets the POC be exercised (tests, CI, demos, this evaluation run)
-without AWS credentials. It is *not* a model: extraction is regex-based, the
-summary is templated, and per-model "quality" profiles are synthetic. Every
-result produced in this mode is flagged ``mode: "local"`` and
-``simulated: true`` so it can never be mistaken for live model output.
-"""
 
 from __future__ import annotations
 
