@@ -1,11 +1,3 @@
-"""Command line interface.
-
-    python -m app.cli init
-    python -m app.cli process --all
-    python -m app.cli evaluate --live
-    python -m app.cli serve
-    python -m app.cli doctor
-"""
 
 from __future__ import annotations
 
